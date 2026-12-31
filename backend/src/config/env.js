@@ -4,7 +4,8 @@ import dotenv from "dotenv";
 // from here, so .env is always loaded first, whatever the import order.
 dotenv.config({ quiet: true });
 
-const REQUIRED = ["PORT", "NODE_ENV", "CLIENT_URL", "MONGO_URI", "JWT_SECRET", "AGENCY_SLUG"];
+// PORT is optional: Vercel runs the API as a serverless function and never calls app.listen().
+const REQUIRED = ["NODE_ENV", "CLIENT_URL", "MONGO_URI", "JWT_SECRET", "AGENCY_SLUG"];
 const NODE_ENVS = ["development", "production", "test"];
 
 const problems = [];
@@ -14,7 +15,7 @@ if (missing.length > 0) {
   problems.push(`Missing: ${missing.join(", ")}`);
 }
 
-const port = Number(process.env.PORT);
+const port = Number(process.env.PORT || 5000);
 if (process.env.PORT && (!Number.isInteger(port) || port < 1 || port > 65535)) {
   problems.push("PORT must be a whole number between 1 and 65535");
 }

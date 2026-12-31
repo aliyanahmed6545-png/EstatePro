@@ -23,9 +23,9 @@ import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
 
-// In production (Render) the app sits behind one proxy server. Trusting that one hop makes
-// req.ip the visitor's real IP, so rate limits count each visitor separately instead of
-// treating every visitor as the proxy's single IP address.
+// In production (Vercel) the app sits behind Vercel's proxy, which puts the visitor's IP in
+// the X-Forwarded-For header. Trusting that one hop makes req.ip the visitor's real IP, so
+// rate limits count each visitor separately instead of treating everyone as one proxy IP.
 if (env.isProduction) {
   app.set("trust proxy", 1);
 }

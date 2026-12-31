@@ -1,11 +1,12 @@
 import axios from "axios";
 
 // One Axios instance for the whole app.
-// - baseURL comes from frontend/.env (VITE_API_URL), so only one place changes at deployment.
+// - baseURL: in development frontend/.env sets VITE_API_URL=http://localhost:5000/api.
+//   On Vercel the API lives on the same domain, so the default "/api" is all it needs.
 // - withCredentials: true makes the browser send and accept the HTTP-only login cookie
-//   on requests to the API (a different port = a different "origin").
+//   on requests to the API (in development a different port = a different "origin").
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: import.meta.env.VITE_API_URL || "/api",
   withCredentials: true,
   timeout: 20000,
 });

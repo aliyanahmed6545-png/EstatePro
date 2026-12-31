@@ -15,12 +15,14 @@ export const signToken = (userId) =>
 // Throws if the token is fake, changed or expired
 export const verifyToken = (token) => jwt.verify(token, env.jwtSecret, { algorithms: [JWT_ALGORITHM] });
 
-// Development: frontend (localhost:5173) and API (localhost:5000) count as the same site → "lax".
-// Production: Vercel and Render are different sites → "none", which browsers allow only with secure (HTTPS).
+// The website and the API share one address (localhost in development, one Vercel domain in
+// production), so the cookie is "first-party" and "lax" works everywhere, including iPhone Safari.
+// "lax" also stops other websites from sending the cookie with forms they submit (CSRF protection).
+// secure: production is HTTPS only, so the cookie is never sent over plain HTTP.
 const cookieOptions = () => ({
   httpOnly: true, // JavaScript in the browser can't read it
   secure: env.isProduction,
-  sameSite: env.isProduction ? "none" : "lax",
+  sameSite: "lax",
   path: "/",
 });
 

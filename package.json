@@ -2,6 +2,7 @@
   "name": "estatepro",
   "private": true,
   "version": "1.0.0",
+  "type": "module",
   "description": "EstatePro — Real Estate Agency Management System (MERN). Runs backend and frontend together.",
   "scripts": {
     "dev": "npm run dev --prefix backend",
