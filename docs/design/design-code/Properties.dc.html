@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EstatePro — Properties in Taxila</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3EE}
+a{color:#0E3B2E;text-decoration:none}a:hover{color:#0B2F25;text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+.h{font-family:Archivo,sans-serif;letter-spacing:-0.01em;color:#14201C}
+.num{font-variant-numeric:tabular-nums}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:#4A524E}
+.in{min-height:44px;border:1px solid #D6D1C6;border-radius:6px;padding:0 12px;font:inherit;font-size:14px;color:#14201C;background:#FFFFFF;box-sizing:border-box;width:100%}
+.ck{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px;color:#14201C}
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#14201C;font-size:15px;line-height:1.55;background:#F5F3EE">
+
+<header style="background:#FFFFFF;border-bottom:1px solid #E2DED5">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#0E3B2E"></rect><path d="M9 16.5 17 10l8 6.5V25h-5.5v-5h-5v5H9z" fill="none" stroke="#C9A45C" stroke-width="2" stroke-linejoin="round"></path></svg>
+<span class="h" style="font-size:22px;font-weight:700">EstatePro</span>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;font-weight:500">
+<a href="Properties.dc.html" style="color:#0E3B2E;font-weight:600;text-decoration:underline;text-underline-offset:6px">Buy</a><a href="Properties.dc.html">Rent</a><a href="Properties.dc.html">Plots</a><a href="Main.dc.html">Projects</a><a href="Main.dc.html">Construction</a><a href="Main.dc.html">Agents</a><a href="Main.dc.html">About</a><a href="Main.dc.html">Contact</a>
+</nav>
+<div style="display:flex;gap:16px;align-items:center">
+<a href="AdminDashboard.dc.html" style="font-size:14px;color:#5C635F">Staff login</a>
+<a href="tel:" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #C9C3B6;color:#14201C;font-weight:600;font-size:14px;text-decoration:none">Call now</a>
+</div>
+</div>
+</header>
+
+<div class="wrap" style="padding-top:32px;padding-bottom:24px">
+<p style="margin:0;font-size:13px;color:#5C635F"><a href="Main.dc.html">Home</a> / Buy</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-top:10px">
+<div><h1 class="h" style="margin:0;font-size:38px;font-weight:700">Properties for sale in Taxila</h1><p class="num" style="margin:6px 0 0;color:#5C635F">48 listings · houses, apartments, shops and plots</p></div>
+<div role="tablist" style="display:flex;background:#FFFFFF;border:1px solid #E2DED5;border-radius:8px;padding:4px;font-size:14px;font-weight:600">
+<button type="button" style="min-height:40px;padding:0 18px;border:0;border-radius:6px;background:#0E3B2E;color:#FFFFFF;font:inherit">Buy</button>
+<button type="button" style="min-height:40px;padding:0 18px;border:0;border-radius:6px;background:transparent;color:#4A524E;font:inherit">Rent</button>
+<button type="button" style="min-height:40px;padding:0 18px;border:0;border-radius:6px;background:transparent;color:#4A524E;font:inherit">Plots only</button>
+</div>
+</div>
+</div>
+
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-bottom:72px">
+
+<form aria-label="Filters" style="flex:1 1 260px;max-width:300px;background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">Filters</h2><button type="button" style="border:0;background:none;color:#0E3B2E;font:inherit;font-size:13px;font-weight:600;min-height:32px">Clear all</button></div>
+<label class="f">Society / area<select class="in"><option>All of Taxila</option><option>Taxila Gardens</option><option>Faisal Hills</option><option>Taxila Cantt</option></select></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="f">Phase<select class="in"><option>Any</option></select></label><label class="f">Block<select class="in"><option>Any</option></select></label></div>
+<fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:500;color:#4A524E;margin-bottom:6px">Property type</legend>
+<label class="ck"><input type="checkbox" checked style="width:18px;height:18px;accent-color:#0E3B2E">House</label>
+<label class="ck"><input type="checkbox" style="width:18px;height:18px;accent-color:#0E3B2E">Apartment</label>
+<label class="ck"><input type="checkbox" style="width:18px;height:18px;accent-color:#0E3B2E">Shop / office</label>
+<label class="ck"><input type="checkbox" checked style="width:18px;height:18px;accent-color:#0E3B2E">Residential plot</label>
+<label class="ck"><input type="checkbox" style="width:18px;height:18px;accent-color:#0E3B2E">Commercial plot</label>
+</fieldset>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="f">Min price<input class="in" placeholder="PKR"></label><label class="f">Max price<input class="in" placeholder="PKR"></label></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="f">Size<input class="in" placeholder="e.g. 5"></label><label class="f">Unit<select class="in"><option>Marla</option><option>Kanal</option><option>Sq ft</option><option>Sq yd</option></select></label></div>
+<fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:500;color:#4A524E;margin-bottom:8px">Bedrooms</legend>
+<div style="display:flex;gap:6px;font-size:13px;font-weight:600"><button type="button" style="min-width:44px;min-height:40px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;font:inherit">Any</button><button type="button" style="min-width:44px;min-height:40px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;font:inherit">2+</button><button type="button" style="min-width:44px;min-height:40px;border:1px solid #0E3B2E;border-radius:6px;background:#E3EFE8;color:#0E3B2E;font:inherit">3+</button><button type="button" style="min-width:44px;min-height:40px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;font:inherit">4+</button></div>
+</fieldset>
+<fieldset style="border:0;border-top:1px solid #ECE8E0;margin:0;padding:16px 0 0"><legend style="font-size:13px;font-weight:600;color:#14201C;padding:0;float:left;width:100%;margin-bottom:8px">Plot options</legend>
+<label class="ck"><input type="checkbox" style="width:18px;height:18px;accent-color:#0E3B2E">Corner</label>
+<label class="ck"><input type="checkbox" style="width:18px;height:18px;accent-color:#0E3B2E">Park facing</label>
+<label class="ck"><input type="checkbox" style="width:18px;height:18px;accent-color:#0E3B2E">Main road facing</label>
+<label class="f" style="margin-top:8px">Possession<select class="in"><option>Any</option><option>Available</option><option>Not available</option></select></label>
+<label class="f" style="margin-top:10px">Development<select class="in"><option>Any</option><option>Developed</option><option>Under development</option></select></label>
+</fieldset>
+<button type="button" style="min-height:46px;border:0;border-radius:6px;background:#0E3B2E;color:#FFFFFF;font:inherit;font-weight:600">Show 48 results</button>
+</form>
+
+<div style="flex:999 1 560px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#E3EFE8;color:#0E3B2E;font-weight:500">House ×</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#E3EFE8;color:#0E3B2E;font-weight:500">Residential plot ×</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#E3EFE8;color:#0E3B2E;font-weight:500">3+ beds ×</span>
+</div>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A524E">Sort by<select class="in" style="width:auto;min-height:40px"><option>Newest first</option><option>Price: low to high</option><option>Price: high to low</option></select></label>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:20px">
+<a href="PropertyDetail.dc.html" style="display:block;background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px;overflow:hidden;color:#14201C;text-decoration:none">
+<div style="position:relative"><div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DAD4C7;display:flex;align-items:center;justify-content:center;color:#5C635F;font-size:13px">Listing photo</div><span style="position:absolute;top:10px;left:10px;background:#FFFFFF;color:#0E3B2E;font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px">Featured</span></div>
+<div style="padding:16px 18px 18px"><p style="margin:0;font-size:12px;color:#5C635F">EP-1042 · Taxila Gardens, Block B</p><h3 class="h" style="margin:6px 0 0;font-size:17px;font-weight:600">5 Marla double-storey house</h3><p class="num" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#0E3B2E">PKR 73 Lakh</p><p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #ECE8E0;font-size:13px;color:#4A524E">4 beds · 4 baths · 5 Marla</p></div>
+</a>
+<a href="PropertyDetail.dc.html" style="display:block;background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px;overflow:hidden;color:#14201C;text-decoration:none">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DAD4C7;display:flex;align-items:center;justify-content:center;color:#5C635F;font-size:13px">Listing photo</div>
+<div style="padding:16px 18px 18px"><p style="margin:0;font-size:12px;color:#5C635F">EP-1041 · Near UET Taxila</p><h3 class="h" style="margin:6px 0 0;font-size:17px;font-weight:600">10 Marla family house</h3><p class="num" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#0E3B2E">PKR 1.45 Crore</p><p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #ECE8E0;font-size:13px;color:#4A524E">5 beds · 5 baths · 10 Marla</p></div>
+</a>
+<a href="PropertyDetail.dc.html" style="display:block;background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px;overflow:hidden;color:#14201C;text-decoration:none">
+<div style="position:relative"><div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DAD4C7;display:flex;align-items:center;justify-content:center;color:#5C635F;font-size:13px">Plot photo</div><span style="position:absolute;top:10px;left:10px;background:#FFFFFF;color:#6E4C1A;font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px">Corner · Park facing</span></div>
+<div style="padding:16px 18px 18px"><p style="margin:0;font-size:12px;color:#5C635F">EP-1050 · Faisal Hills, Block A</p><h3 class="h" style="margin:6px 0 0;font-size:17px;font-weight:600">8 Marla plot, Plot 214</h3><p class="num" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#0E3B2E">PKR 54 Lakh</p><p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #ECE8E0;font-size:13px;color:#4A524E">Residential · Possession available</p></div>
+</a>
+<a href="PropertyDetail.dc.html" style="display:block;background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px;overflow:hidden;color:#14201C;text-decoration:none">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DAD4C7;display:flex;align-items:center;justify-content:center;color:#5C635F;font-size:13px">Listing photo</div>
+<div style="padding:16px 18px 18px"><p style="margin:0;font-size:12px;color:#5C635F">EP-1039 · Hill View Housing Scheme</p><h3 class="h" style="margin:6px 0 0;font-size:17px;font-weight:600">1 Kanal house with lawn</h3><p class="num" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#0E3B2E">PKR 3.2 Crore</p><p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #ECE8E0;font-size:13px;color:#4A524E">6 beds · 6 baths · 1 Kanal</p></div>
+</a>
+<a href="PropertyDetail.dc.html" style="display:block;background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px;overflow:hidden;color:#14201C;text-decoration:none">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DAD4C7;display:flex;align-items:center;justify-content:center;color:#5C635F;font-size:13px">Plot photo</div>
+<div style="padding:16px 18px 18px"><p style="margin:0;font-size:12px;color:#5C635F">EP-1047 · Taxila Gardens, Block F</p><h3 class="h" style="margin:6px 0 0;font-size:17px;font-weight:600">5 Marla plot, Plot 37</h3><p class="num" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#0E3B2E">PKR 28 Lakh</p><p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #ECE8E0;font-size:13px;color:#4A524E">Residential · Developed</p></div>
+</a>
+<a href="PropertyDetail.dc.html" style="display:block;background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px;overflow:hidden;color:#14201C;text-decoration:none">
+<div style="position:relative"><div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DAD4C7;display:flex;align-items:center;justify-content:center;color:#5C635F;font-size:13px">Listing photo</div><span style="position:absolute;top:10px;left:10px;background:#14201C;color:#FFFFFF;font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px">Sold</span></div>
+<div style="padding:16px 18px 18px"><p style="margin:0;font-size:12px;color:#5C635F">EP-1033 · Kohsar Colony</p><h3 class="h" style="margin:6px 0 0;font-size:17px;font-weight:600">4 Marla single-storey house</h3><p class="num" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#5C635F">PKR 48 Lakh</p><p style="margin:10px 0 0;padding-top:10px;border-top:1px solid #ECE8E0;font-size:13px;color:#4A524E">2 beds · 2 baths · 4 Marla</p></div>
+</a>
+</div>
+
+<nav aria-label="Pagination" class="num" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;font-size:14px">
+<span style="color:#5C635F">Showing 1–6 of 48</span>
+<div style="display:flex;gap:6px;font-weight:600">
+<a href="#" aria-label="Previous page" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;color:#14201C">‹</a>
+<a href="#" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:6px;background:#0E3B2E;color:#FFFFFF">1</a>
+<a href="#" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;color:#14201C">2</a>
+<a href="#" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;color:#14201C">3</a>
+<a href="#" aria-label="Next page" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;color:#14201C">›</a>
+</div>
+</nav>
+</div>
+</div>
+
+<footer style="background:#0B2F25;color:#B9CCC3;font-size:13px">
+<div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:24px"><span>© 2026 EstatePro · [Office address], Taxila · [Agency phone]</span><a href="AdminDashboard.dc.html" style="color:#B9CCC3">Staff login</a></div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

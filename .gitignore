@@ -1,0 +1,15 @@
+# Dependencies (re-installed with npm install)
+node_modules/
+
+# Secrets — NEVER upload these
+.env
+.env.*
+!.env.example
+
+# Build output and logs
+dist/
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db

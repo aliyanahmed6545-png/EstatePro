@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* EstatePro design tokens, taken from docs/design/design-code/.
+   Each --color-x becomes Tailwind classes like bg-x, text-x, border-x. */
+@theme {
+  /* Brand */
+  --color-primary: #0e3b2e; /* evergreen: main buttons, links, prices */
+  --color-primary-dark: #0b2f25; /* sidebar, footer, top bar */
+  --color-primary-soft: #14503e; /* active sidebar item */
+  --color-brass: #c9a45c; /* small highlights only */
+  --color-brass-text: #8a5f22; /* brass colour dark enough for text */
+  --color-whatsapp: #127c43;
+
+  /* Backgrounds */
+  --color-canvas: #f5f3ee; /* public site background */
+  --color-dash: #f3f2ee; /* dashboard background */
+  --color-subtle: #f7f6f2; /* table headers */
+  --color-photo: #dad4c7; /* image placeholders */
+
+  /* Text */
+  --color-ink: #14201c; /* main text */
+  --color-ink-soft: #4a524e; /* labels, secondary text */
+  --color-muted: #5c635f; /* hints, captions */
+
+  /* Lines */
+  --color-line: #e2ded5; /* card borders */
+  --color-line-soft: #efece5; /* table rows */
+  --color-field: #d6d1c6; /* input borders */
+  --color-btn-line: #c9c3b6; /* secondary button borders */
+
+  /* Sidebar text on dark green */
+  --color-side-text: #c8d6cf;
+  --color-side-muted: #9db8ac;
+  --color-side-label: #7fa294;
+  --color-side-line: #24493d;
+
+  /* Status chips (background / text) */
+  --color-chip-green: #e3efe8;
+  --color-chip-green-text: #0e5a36;
+  --color-chip-brass: #f1eadc;
+  --color-chip-brass-text: #6e4c1a;
+  --color-chip-blue: #e6ecf5;
+  --color-chip-blue-text: #25476f;
+  --color-chip-purple: #ede7f3;
+  --color-chip-purple-text: #55407a;
+  --color-chip-gray: #edeae3;
+  --color-chip-gray-text: #4a524e;
+
+  /* Feedback */
+  --color-error-bg: #fbedea;
+  --color-error: #8a2a1a;
+  --color-success-bg: #e3efe8;
+  --color-success: #0e5a36;
+
+  /* Fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; /* body text */
+  --font-heading: "Archivo", ui-sans-serif, system-ui, sans-serif; /* headings */
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-[15px] leading-normal text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-[-0.01em] text-ink;
+  }
+
+  /* Hide Microsoft Edge's own eye icon: our PasswordField has one that works in every browser */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
+
+  /* Visible keyboard focus everywhere (accessibility) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}

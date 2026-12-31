@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EstatePro — Agent dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#0E3B2E;text-decoration:none}a:hover{text-decoration:underline}
+.h{font-family:Archivo,sans-serif;letter-spacing:-0.01em;color:#14201C}
+.num{font-variant-numeric:tabular-nums}
+.nav{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:6px;color:#C8D6CF;font-size:14px;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px}
+.chip{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid #D6D1C6;background:#FFFFFF;color:#14201C;font:inherit;font-size:13px;font-weight:600}
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#14201C;font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F3F2EE">
+
+<aside style="flex:1 1 240px;max-width:260px;background:#0B2F25;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 10px 20px">
+<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#14503E"></rect><path d="M9 16.5 17 10l8 6.5V25h-5.5v-5h-5v5H9z" fill="none" stroke="#C9A45C" stroke-width="2" stroke-linejoin="round"></path></svg>
+<span class="h" style="font-size:19px;font-weight:700;color:#FFFFFF">EstatePro</span>
+</div>
+<a href="#" class="nav" style="background:#14503E;color:#FFFFFF;font-weight:600">My dashboard</a>
+<a href="#" class="nav">My properties</a>
+<a href="#" class="nav" style="justify-content:space-between">My leads<span style="background:#C9A45C;color:#14201C;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px">4 new</span></a>
+<a href="#" class="nav">My appointments</a>
+<a href="#" class="nav">My profile</a>
+<div style="margin-top:auto;padding:16px 10px 0;border-top:1px solid #24493D;display:flex;align-items:center;gap:10px">
+<span style="width:34px;height:34px;border-radius:50%;background:#C9A45C;color:#14201C;display:flex;align-items:center;justify-content:center;font-weight:700">U</span>
+<div style="flex:1"><p style="margin:0;color:#FFFFFF;font-weight:600">Usman Khan</p><p style="margin:0;color:#9DB8AC;font-size:12px">Agent</p></div>
+<a href="StaffLogin.dc.html" style="color:#C8D6CF;font-size:12px">Log out</a>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding:24px 32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div><h1 class="h" style="margin:0;font-size:26px;font-weight:700">Good afternoon, Usman</h1><p style="margin:2px 0 0;color:#5C635F">Thursday, 10 December 2026 · You have 2 visits today</p></div>
+<a href="#" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:6px;border:1px solid #C9C3B6;background:#FFFFFF;color:#14201C;font-weight:600;text-decoration:none">Edit my profile</a>
+</div>
+
+<div class="num" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">My properties</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">14</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">11 available · 3 sold</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">My open leads</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">17</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">4 new, not contacted yet</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">Upcoming visits</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">6</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">next 7 days</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">Completed visits</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">9</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">this month · 3 converted</p></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px;align-items:start">
+
+<section class="card" style="padding:16px 20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">Today's visits</h2><a href="#" style="font-size:13px;font-weight:600">All appointments →</a></div>
+<ol style="list-style:none;margin:12px 0 0;padding:0">
+<li style="padding:14px 0;border-bottom:1px solid #EFECE5;display:flex;flex-direction:column;gap:10px">
+<div style="display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center"><span class="num h" style="font-size:16px;font-weight:600">11:00</span><div><p style="margin:0;font-weight:600">Zainab Malik</p><p style="margin:0;font-size:12px;color:#5C635F">EP-1050 · 8 Marla plot · Faisal Hills, Block A</p></div><span class="chip" style="background:#E3EFE8;color:#0E5A36">Confirmed</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding-left:76px"><a href="tel:" class="btn">Call customer</a><button type="button" class="btn">Mark completed</button><button type="button" class="btn">Add note</button></div>
+</li>
+<li style="padding:14px 0;display:flex;flex-direction:column;gap:10px">
+<div style="display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center"><span class="num h" style="font-size:16px;font-weight:600">4:30</span><div><p style="margin:0;font-weight:600">Kamran Ali</p><p style="margin:0;font-size:12px;color:#5C635F">EP-1047 · 5 Marla plot · Taxila Gardens, Block F</p></div><span class="chip" style="background:#F1EADC;color:#6E4C1A">Pending</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding-left:76px"><a href="tel:" class="btn">Call customer</a><button type="button" class="btn" style="background:#0E3B2E;border-color:#0E3B2E;color:#FFFFFF">Confirm visit</button><button type="button" class="btn">Reschedule</button></div>
+</li>
+</ol>
+</section>
+
+<section class="card" style="padding:16px 20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">My leads to follow up</h2><a href="#" style="font-size:13px;font-weight:600">All my leads →</a></div>
+<ul style="list-style:none;margin:12px 0 0;padding:0">
+<li style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EFECE5"><div><p style="margin:0;font-weight:600">Hassan Raza <span style="font-weight:400;color:#5C635F;font-size:12px">· 0345 •••• 221</span></p><p style="margin:0;font-size:12px;color:#5C635F">Grey structure inquiry · Website · 2 earlier inquiries</p></div><span class="chip" style="background:#F1EADC;color:#6E4C1A">Interested</span></li>
+<li style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EFECE5"><div><p style="margin:0;font-weight:600">Nadia Iqbal <span style="font-weight:400;color:#5C635F;font-size:12px">· 0312 •••• 540</span></p><p style="margin:0;font-size:12px;color:#5C635F">EP-1040 · 10 Marla plot · WhatsApp (recorded)</p></div><span class="chip" style="background:#E3EFE8;color:#0E5A36">New</span></li>
+<li style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EFECE5"><div><p style="margin:0;font-weight:600">Faisal Mehmood <span style="font-weight:400;color:#5C635F;font-size:12px">· 0300 •••• 118</span></p><p style="margin:0;font-size:12px;color:#5C635F">Wants to sell 5 Marla house · Listing request</p></div><span class="chip" style="background:#E3EFE8;color:#0E5A36">New</span></li>
+<li style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0"><div><p style="margin:0;font-weight:600">Ayesha Khan <span style="font-weight:400;color:#5C635F;font-size:12px">· 0333 •••• 302</span></p><p style="margin:0;font-size:12px;color:#5C635F">EP-1050 · Plot · Phone</p></div><span class="chip" style="background:#E6ECF5;color:#25476F">Contacted</span></li>
+</ul>
+</section>
+</div>
+
+<section class="card" style="overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">My properties</h2><a href="#" style="font-size:13px;font-weight:600">View all 14 →</a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0 20px 20px">
+<div style="display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #EFECE5;border-radius:8px"><div data-picture-slot style="width:72px;height:56px;flex:none;border-radius:6px;background:#DAD4C7"></div><div style="min-width:0"><p style="margin:0;font-size:12px;color:#5C635F">EP-1050 · Faisal Hills</p><p style="margin:0;font-weight:600">8 Marla plot</p><p class="num" style="margin:0;font-size:13px;color:#0E3B2E;font-weight:600">PKR 54 Lakh · 3 leads</p></div></div>
+<div style="display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #EFECE5;border-radius:8px"><div data-picture-slot style="width:72px;height:56px;flex:none;border-radius:6px;background:#DAD4C7"></div><div style="min-width:0"><p style="margin:0;font-size:12px;color:#5C635F">EP-1047 · Taxila Gardens</p><p style="margin:0;font-weight:600">5 Marla plot</p><p class="num" style="margin:0;font-size:13px;color:#0E3B2E;font-weight:600">PKR 28 Lakh · 2 leads</p></div></div>
+<div style="display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #EFECE5;border-radius:8px"><div data-picture-slot style="width:72px;height:56px;flex:none;border-radius:6px;background:#DAD4C7"></div><div style="min-width:0"><p style="margin:0;font-size:12px;color:#5C635F">EP-1040 · Kohsar Extension</p><p style="margin:0;font-weight:600">10 Marla corner plot</p><p class="num" style="margin:0;font-size:13px;color:#0E3B2E;font-weight:600">PKR 62 Lakh · 1 lead</p></div></div>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

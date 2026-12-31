@@ -1,0 +1,4530 @@
+{
+  "info": {
+    "name": "EstatePro API",
+    "description": "EstatePro backend endpoints. Set the collection variables first (Variables tab). Postman stores the login cookie automatically, so log in once and the other requests use it. Log in as an Agent to check that Admin routes return 403.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "adminEmail",
+      "value": "aliyanahmed6545@gmail.com"
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "propertyId",
+      "value": ""
+    },
+    {
+      "key": "propertySlug",
+      "value": ""
+    },
+    {
+      "key": "imageId",
+      "value": "",
+      "description": "copy a photo _id from the upload response"
+    },
+    {
+      "key": "plotId",
+      "value": ""
+    },
+    {
+      "key": "plotSlug",
+      "value": ""
+    },
+    {
+      "key": "agentId",
+      "value": ""
+    },
+    {
+      "key": "agentSlug",
+      "value": ""
+    },
+    {
+      "key": "leadId",
+      "value": ""
+    },
+    {
+      "key": "appointmentId",
+      "value": ""
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "projectSlug",
+      "value": ""
+    },
+    {
+      "key": "unitId",
+      "value": ""
+    },
+    {
+      "key": "unitSlug",
+      "value": ""
+    },
+    {
+      "key": "portfolioId",
+      "value": ""
+    },
+    {
+      "key": "portfolioSlug",
+      "value": ""
+    },
+    {
+      "key": "portfolioImageId",
+      "value": ""
+    },
+    {
+      "key": "testimonialId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Stage 0",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 2 - Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login - wrong password (expect 401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"wrong-password\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Me (current user)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Update my profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Raja Aliyan\",\n  \"phone\": \"0300 1234567\",\n  \"role\": \"agent\",\n  \"agencyId\": \"aaaaaaaaaaaaaaaaaaaaaaaa\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Change my password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{adminPassword}}\",\n  \"newPassword\": \"NewStrongPass123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/me/password"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        },
+        {
+          "name": "Upload my photo — any user (form-data: avatar)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me",
+                "avatar"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove my photo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me",
+                "avatar"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 2 - Users (Admin only)",
+      "item": [
+        {
+          "name": "List users (search, filter, pages)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/users?search=&role=&status=&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "role",
+                  "value": "",
+                  "description": "admin or agent"
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "active or inactive"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create agent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Saves the new user's id so the next requests can use {{userId}}",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set('userId', pm.response.json().user._id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usman Khan\",\n  \"email\": \"usman@example.com\",\n  \"phone\": \"0333 7654321\",\n  \"role\": \"agent\",\n  \"password\": \"AgentPass123\"\n}"
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "Get user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Edit user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usman Khan\",\n  \"phone\": \"0333 7654321\"\n}"
+            },
+            "url": "{{baseUrl}}/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Deactivate user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            },
+            "url": "{{baseUrl}}/users/{{userId}}/status"
+          }
+        },
+        {
+          "name": "Activate user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/users/{{userId}}/status"
+          }
+        },
+        {
+          "name": "Delete user (agent with listings → 409 unless reassignTo)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}?reassignTo=unassigned",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ],
+              "query": [
+                {
+                  "key": "reassignTo",
+                  "value": "unassigned"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 3 - Properties (staff)",
+      "description": "Log in first. Admin sees all properties; an Agent sees only properties assigned to them (others answer 404).",
+      "item": [
+        {
+          "name": "Location list (for forms)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/locations"
+          }
+        },
+        {
+          "name": "List properties (search, filters, sort, pages)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/properties?search=&propertyType=&purpose=&society=&availabilityStatus=&publicationStatus=&assignedAgent=&sort=newest&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "title or reference code, e.g. EP-1001"
+                },
+                {
+                  "key": "propertyType",
+                  "value": "",
+                  "description": "house, house_portion, apartment, flat, shop, office, commercial, other"
+                },
+                {
+                  "key": "purpose",
+                  "value": "",
+                  "description": "sale or rent"
+                },
+                {
+                  "key": "society",
+                  "value": ""
+                },
+                {
+                  "key": "availabilityStatus",
+                  "value": "",
+                  "description": "available, reserved, sold, rented, unavailable"
+                },
+                {
+                  "key": "publicationStatus",
+                  "value": "",
+                  "description": "draft, published, archived"
+                },
+                {
+                  "key": "assignedAgent",
+                  "value": "",
+                  "description": "a user id, or 'unassigned'"
+                },
+                {
+                  "key": "sort",
+                  "value": "newest",
+                  "description": "newest, oldest, price_asc, price_desc, updated"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create property (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Saves the new property's id and slug for the next requests",
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('propertyId', pm.response.json().property._id);",
+                  "  pm.collectionVariables.set('propertySlug', pm.response.json().property.slug);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"5 Marla House in Taxila Gardens\",\n  \"propertyType\": \"house\",\n  \"purpose\": \"sale\",\n  \"location\": { \"city\": \"Taxila\", \"society\": \"Taxila Gardens\", \"phase\": \"Phase 1\", \"block\": \"Block A\" },\n  \"price\": 15000000,\n  \"area\": { \"value\": 5, \"unit\": \"marla\" },\n  \"bedrooms\": 3,\n  \"bathrooms\": 3,\n  \"features\": [\"Car porch\", \"Gas\"],\n  \"ownerDetails\": { \"name\": \"Owner name\", \"phone\": \"0300 1112223\", \"demandPrice\": 14000000 },\n  \"agencyId\": \"aaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"publicationStatus\": \"published\"\n}"
+            },
+            "url": "{{baseUrl}}/properties"
+          }
+        },
+        {
+          "name": "Get property (with private owner details)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}"
+          }
+        },
+        {
+          "name": "Edit property",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 15500000,\n  \"isNegotiable\": true,\n  \"availabilityStatus\": \"available\"\n}"
+            },
+            "url": "{{baseUrl}}/properties/{{propertyId}}"
+          }
+        },
+        {
+          "name": "Upload photos (form-data, field: images)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": [],
+                  "description": "Choose 1-10 JPG/PNG/WebP files, max 5 MB each"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/properties/{{propertyId}}/images"
+          }
+        },
+        {
+          "name": "Set cover photo",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/images/{{imageId}}/cover"
+          }
+        },
+        {
+          "name": "Delete property (Admin; 409 if published — archive first)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/images/{{imageId}}"
+          }
+        },
+        {
+          "name": "Publish + feature (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"published\",\n  \"isFeatured\": true\n}"
+            },
+            "url": "{{baseUrl}}/properties/{{propertyId}}/publication"
+          }
+        },
+        {
+          "name": "Archive (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"archived\"\n}"
+            },
+            "url": "{{baseUrl}}/properties/{{propertyId}}/publication"
+          }
+        },
+        {
+          "name": "Assign agent (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedAgent\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/properties/{{propertyId}}/assign"
+          }
+        },
+        {
+          "name": "Delete draft (Admin, never-published only)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/properties/{{propertyId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 4 - Plots (staff, same /api/properties)",
+      "description": "Plots live in the Property collection. Use kind=plot to list them. plotDetails is required for plot types and refused for buildings.",
+      "item": [
+        {
+          "name": "Create residential plot (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('plotId', pm.response.json().property._id);",
+                  "  pm.collectionVariables.set('plotSlug', pm.response.json().property.slug);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"8 Marla corner plot, Plot 214\",\n  \"propertyType\": \"residential_plot\",\n  \"purpose\": \"sale\",\n  \"location\": { \"city\": \"Taxila\", \"society\": \"Faisal Hills\", \"block\": \"Block A\" },\n  \"price\": 5400000,\n  \"area\": { \"value\": 8, \"unit\": \"marla\" },\n  \"plotDetails\": {\n    \"plotNumber\": \"214\",\n    \"streetNumber\": \"7\",\n    \"isCorner\": true,\n    \"isParkFacing\": false,\n    \"isMainRoadFacing\": true,\n    \"possession\": \"available\",\n    \"developmentStatus\": \"developed\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/properties"
+          }
+        },
+        {
+          "name": "House WITH plotDetails (expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"House that should fail\",\n  \"propertyType\": \"house\",\n  \"purpose\": \"sale\",\n  \"location\": { \"city\": \"Taxila\", \"society\": \"HMC Road\" },\n  \"plotDetails\": { \"plotNumber\": \"1\" }\n}"
+            },
+            "url": "{{baseUrl}}/properties"
+          }
+        },
+        {
+          "name": "List plots (plot filters)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/properties?kind=plot&plotCategory=&society=&block=&minArea=5&maxArea=10&areaUnit=marla&isCorner=true&isParkFacing=&isMainRoadFacing=&possession=&developmentStatus=&sort=size_asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "plot",
+                  "description": "plot or building"
+                },
+                {
+                  "key": "plotCategory",
+                  "value": "",
+                  "description": "residential or commercial"
+                },
+                {
+                  "key": "society",
+                  "value": ""
+                },
+                {
+                  "key": "block",
+                  "value": ""
+                },
+                {
+                  "key": "minArea",
+                  "value": "5"
+                },
+                {
+                  "key": "maxArea",
+                  "value": "10"
+                },
+                {
+                  "key": "areaUnit",
+                  "value": "marla",
+                  "description": "marla, kanal, sqft, sqyd"
+                },
+                {
+                  "key": "isCorner",
+                  "value": "true",
+                  "description": "only 'true' is accepted"
+                },
+                {
+                  "key": "isParkFacing",
+                  "value": ""
+                },
+                {
+                  "key": "isMainRoadFacing",
+                  "value": ""
+                },
+                {
+                  "key": "possession",
+                  "value": "",
+                  "description": "available or not_available"
+                },
+                {
+                  "key": "developmentStatus",
+                  "value": "",
+                  "description": "developed or under_development"
+                },
+                {
+                  "key": "sort",
+                  "value": "size_asc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Edit plot details",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plotDetails\": {\n    \"plotNumber\": \"214\",\n    \"streetNumber\": \"7\",\n    \"isCorner\": true,\n    \"isParkFacing\": true,\n    \"isMainRoadFacing\": true,\n    \"possession\": \"available\",\n    \"developmentStatus\": \"developed\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/properties/{{plotId}}"
+          }
+        },
+        {
+          "name": "Public plots (published only)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/plots?isCorner=true&minArea=5&maxArea=10&areaUnit=marla"
+          }
+        },
+        {
+          "name": "Public plot detail (by slug)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/plots/{{plotSlug}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 3 - Public website (no login)",
+      "item": [
+        {
+          "name": "Public properties (published only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/public/properties?purpose=&city=Taxila&society=&minArea=&maxArea=&areaUnit=marla&featured=&sort=newest&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "purpose",
+                  "value": ""
+                },
+                {
+                  "key": "city",
+                  "value": "Taxila"
+                },
+                {
+                  "key": "society",
+                  "value": ""
+                },
+                {
+                  "key": "minArea",
+                  "value": ""
+                },
+                {
+                  "key": "maxArea",
+                  "value": ""
+                },
+                {
+                  "key": "areaUnit",
+                  "value": "marla"
+                },
+                {
+                  "key": "featured",
+                  "value": "",
+                  "description": "true = homepage featured only"
+                },
+                {
+                  "key": "sort",
+                  "value": "newest",
+                  "description": "newest, price_asc, price_desc, size_asc, size_desc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Public property detail (by slug)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/properties/{{propertySlug}}"
+          }
+        },
+        {
+          "name": "Public locations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/locations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 5 - Agents (Admin)",
+      "description": "Agents are User records with role agent. Log in as Admin first.",
+      "item": [
+        {
+          "name": "List agents (with listingCounts)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/agents?search=&status=&area=&publicationStatus=&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "area",
+                  "value": ""
+                },
+                {
+                  "key": "publicationStatus",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create agent (Admin) — saves agentId + agentSlug",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ahmed Raza\",\n  \"email\": \"ahmed.raza@example.com\",\n  \"phone\": \"0300 1234567\",\n  \"password\": \"AgentPass123\",\n  \"agentProfile\": {\n    \"designation\": \"Senior Property Consultant\",\n    \"bio\": \"Plots and houses in Taxila.\",\n    \"specialties\": [\n      \"Plots\",\n      \"Houses\"\n    ],\n    \"areasCovered\": [\n      \"Taxila Gardens\",\n      \"HMC Road\"\n    ],\n    \"whatsappNumber\": \"0300 1234567\",\n    \"showPhone\": true,\n    \"showEmail\": false,\n    \"publicationStatus\": \"published\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.agent) { pm.collectionVariables.set('agentId', j.agent._id); pm.collectionVariables.set('agentSlug', j.agent.agentProfile.slug); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get agent",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update agent (only fields sent)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentProfile\": {\n    \"designation\": \"Team Lead\",\n    \"areasCovered\": [\n      \"Taxila Cantt\"\n    ]\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate (409 if they still have listings)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate + reassign (null = unassigned, or an agent id)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false,\n  \"reassignTo\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Activate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload agent photo (form-data: avatar)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "avatar"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": "",
+                  "description": "JPG/PNG/WebP, max 5 MB"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove agent photo",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}",
+                "avatar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk assign listings (assignedAgent null = unassign)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/properties/bulk-assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties",
+                "bulk-assign"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyIds\": [\n    \"{{propertyId}}\",\n    \"{{plotId}}\"\n  ],\n  \"assignedAgent\": \"{{agentId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete agent (reassignTo = agent id or 'unassigned')",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agents/{{agentId}}?reassignTo=unassigned",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "{{agentId}}"
+              ],
+              "query": [
+                {
+                  "key": "reassignTo",
+                  "value": "unassigned"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 5 - Agent self (log in as an Agent)",
+      "item": [
+        {
+          "name": "My agent profile + counts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/agents/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update my profile (only these fields allowed)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Ten years in Taxila real estate.\",\n  \"specialties\": [\n    \"Plots\"\n  ],\n  \"areasCovered\": [\n    \"Faisal Hills\"\n  ],\n  \"whatsappNumber\": \"0311 2223334\",\n  \"showPhone\": true,\n  \"showEmail\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "SECURITY: try to change own role → 400",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/agents/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"admin\"\n}"
+            }
+          }
+        },
+        {
+          "name": "My properties",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/agents/me/properties?page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "me",
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload my photo (form-data: avatar)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/agents/me/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "agents",
+                "me",
+                "avatar"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": "",
+                  "description": "JPG/PNG/WebP, max 5 MB"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 5 - Public agents (no login)",
+      "item": [
+        {
+          "name": "Public agents (published + active only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/public/agents?area=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "agents"
+              ],
+              "query": [
+                {
+                  "key": "area",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Public agent profile + listings",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/public/agents/{{agentSlug}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "agents",
+                "{{agentSlug}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 6 - Website forms (no login)",
+      "item": [
+        {
+          "name": "Property inquiry (use a PUBLISHED listing's code)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/public/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "inquiries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Bilal Ahmed\",\n  \"phone\": \"0301 2345678\",\n  \"email\": \"bilal@example.com\",\n  \"referenceCode\": \"EP-1001\",\n  \"message\": \"Is it available? I want to visit.\",\n  \"preferredVisitDate\": \"2026-12-20\",\n  \"consentGiven\": true,\n  \"website\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "General contact (no listing → message required)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/public/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "inquiries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Hina Khan\",\n  \"phone\": \"0333 9876543\",\n  \"message\": \"Looking for a 10 marla plot in Taxila\",\n  \"consentGiven\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SECURITY: try to set status → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/public/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "inquiries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Hacker\",\n  \"phone\": \"0300 1111111\",\n  \"message\": \"hello there\",\n  \"consentGiven\": true,\n  \"status\": \"converted\",\n  \"assignedAgent\": \"64b000000000000000000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Honeypot filled → 201 but NOT saved",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/public/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "inquiries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Spam Bot\",\n  \"phone\": \"0300 2222222\",\n  \"message\": \"cheap stuff\",\n  \"consentGiven\": true,\n  \"website\": \"http://spam.example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listing request (JSON, no photos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/public/listing-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "listing-requests"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Kamran Owner\",\n  \"phone\": \"0345 1234567\",\n  \"consentGiven\": true,\n  \"listingRequestDetails\": {\n    \"propertyType\": \"house\",\n    \"purpose\": \"sale\",\n    \"location\": {\n      \"city\": \"Taxila\",\n      \"society\": \"HMC Road\",\n      \"block\": \"A\"\n    },\n    \"size\": {\n      \"value\": 10,\n      \"unit\": \"marla\"\n    },\n    \"expectedPrice\": 30000000,\n    \"description\": \"Corner house, 5 beds\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listing request with photos (form-data: data = JSON text, images = files)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/listing-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "listing-requests"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "data",
+                  "type": "text",
+                  "value": "{\"customerName\":\"Kamran Owner\",\"phone\":\"0345 1234568\",\"consentGiven\":true,\"listingRequestDetails\":{\"propertyType\":\"house\",\"purpose\":\"rent\",\"location\":{\"city\":\"Taxila\"}}}"
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 6 - Leads (staff)",
+      "item": [
+        {
+          "name": "List leads (saves leadId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.lead) pm.collectionVariables.set('leadId', j.lead._id);",
+                  "if (j.leads && j.leads[0]) pm.collectionVariables.set('leadId', j.leads[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads?search=&status=&inquiryType=&source=&assignedAgent=&from=&to=&sort=newest&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "inquiryType",
+                  "value": ""
+                },
+                {
+                  "key": "source",
+                  "value": ""
+                },
+                {
+                  "key": "assignedAgent",
+                  "value": ""
+                },
+                {
+                  "key": "from",
+                  "value": ""
+                },
+                {
+                  "key": "to",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "newest"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unassigned leads",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads?assignedAgent=unassigned",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads"
+              ],
+              "query": [
+                {
+                  "key": "assignedAgent",
+                  "value": "unassigned"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listing requests only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads?inquiryType=property_listing_request",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads"
+              ],
+              "query": [
+                {
+                  "key": "inquiryType",
+                  "value": "property_listing_request"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get lead",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Same customer's other leads (by phone)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "history"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Record WhatsApp/phone/walk-in lead (saves leadId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.lead) pm.collectionVariables.set('leadId', j.lead._id);",
+                  "if (j.leads && j.leads[0]) pm.collectionVariables.set('leadId', j.leads[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/leads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Saima Khan\",\n  \"phone\": \"0333 1234567\",\n  \"source\": \"whatsapp\",\n  \"message\": \"Wants a shop in the plaza\",\n  \"note\": \"Sent photos on WhatsApp\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Edit customer details",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"saima@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Change status (+ optional note)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"contacted\",\n  \"note\": \"Called, will visit Saturday\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Add note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "notes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Customer asked for 5% discount\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Assign agent (Admin; null = unassign)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "assign"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedAgent\": \"{{agentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Link listing created from a request (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"createdListingId\": \"{{propertyId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete lead (Admin, spam/test only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 7 - Appointments (staff)",
+      "description": "Property visits. Times are typed in Pakistan time as \"YYYY-MM-DDTHH:mm\"; the server adds +05:00 and stores UTC. Agents see only their own visits and may only confirm, complete and add notes. Schedule, edit, reschedule and cancel are Admin only. A clash (same agent, overlapping time) answers 409 with code CLASH; send allowClash: true to schedule anyway.",
+      "item": [
+        {
+          "name": "List visits (saves appointmentId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.appointment) pm.collectionVariables.set('appointmentId', j.appointment._id);",
+                  "if (j.appointments && j.appointments[0]) pm.collectionVariables.set('appointmentId', j.appointments[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments?view=upcoming&status=&assignedAgent=&leadId=&from=&to=&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "upcoming"
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "assignedAgent",
+                  "value": ""
+                },
+                {
+                  "key": "leadId",
+                  "value": ""
+                },
+                {
+                  "key": "from",
+                  "value": ""
+                },
+                {
+                  "key": "to",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "view = today | upcoming | past | all. from/to = Pakistan days YYYY-MM-DD. Response has statusCounts for the chips."
+          }
+        },
+        {
+          "name": "Today's visits",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments?view=today",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "today"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Week for the calendar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments?view=all&from=2026-12-14&to=2026-12-20&limit=200",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "all"
+                },
+                {
+                  "key": "from",
+                  "value": "2026-12-14"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-20"
+                },
+                {
+                  "key": "limit",
+                  "value": "200"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Visits of one lead",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "appointments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Schedule visit (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.appointment) pm.collectionVariables.set('appointmentId', j.appointment._id);",
+                  "if (j.appointments && j.appointments[0]) pm.collectionVariables.set('appointmentId', j.appointments[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadId\": \"{{leadId}}\",\n  \"propertyId\": \"{{propertyId}}\",\n  \"assignedAgent\": \"{{agentId}}\",\n  \"scheduledAt\": \"2026-12-20T15:30\",\n  \"durationMinutes\": 60,\n  \"locationNote\": \"Meet at the society main gate\",\n  \"note\": \"Customer will come with family\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            },
+            "description": "Lead must be in this agency (404 otherwise). The agent defaults to the lead's agent. Lead moves to visit_scheduled."
+          }
+        },
+        {
+          "name": "Schedule anyway after a clash (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.appointment) pm.collectionVariables.set('appointmentId', j.appointment._id);",
+                  "if (j.appointments && j.appointments[0]) pm.collectionVariables.set('appointmentId', j.appointments[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadId\": \"{{leadId}}\",\n  \"assignedAgent\": \"{{agentId}}\",\n  \"scheduledAt\": \"2026-12-20T16:00\",\n  \"allowClash\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get one visit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/{{appointmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointmentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Edit agent / duration / place (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"durationMinutes\": 90,\n  \"locationNote\": \"Meet at the house\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments/{{appointmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointmentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Confirm",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Customer confirmed on WhatsApp\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments/{{appointmentId}}/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointmentId}}",
+                "confirm"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reschedule (Admin) - makes a new visit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.appointment) pm.collectionVariables.set('appointmentId', j.appointment._id);",
+                  "if (j.appointments && j.appointments[0]) pm.collectionVariables.set('appointmentId', j.appointments[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scheduledAt\": \"2026-12-21T11:00\",\n  \"reason\": \"Customer asked for Monday\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments/{{appointmentId}}/reschedule",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointmentId}}",
+                "reschedule"
+              ]
+            },
+            "description": "Old visit becomes 'rescheduled'; the 201 response is the NEW pending visit (saved as appointmentId)."
+          }
+        },
+        {
+          "name": "Complete (with outcome)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcomeNotes\": \"Liked the house, wants a lower price\",\n  \"leadStatus\": \"interested\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments/{{appointmentId}}/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointmentId}}",
+                "complete"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel (Admin, reason required)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Customer is out of town\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments/{{appointmentId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointmentId}}",
+                "cancel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Bring the site plan\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments/{{appointmentId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "{{appointmentId}}",
+                "notes"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 9 - Projects (Admin)",
+      "description": "Real estate projects (plazas, societies, apartment buildings). Admin only: an Agent gets 403. agencyId always comes from the login cookie. Unit counts are calculated with an aggregation, not stored.",
+      "item": [
+        {
+          "name": "List projects (saves projectId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.project) { pm.collectionVariables.set('projectId', j.project._id); pm.collectionVariables.set('projectSlug', j.project.slug); }",
+                  "if (j.projects && j.projects[0]) { pm.collectionVariables.set('projectId', j.projects[0]._id); pm.collectionVariables.set('projectSlug', j.projects[0].slug); }",
+                  "if (j.unit) { pm.collectionVariables.set('unitId', j.unit._id); if (j.unit.slug) pm.collectionVariables.set('unitSlug', j.unit.slug); }",
+                  "if (j.units && j.units[0] && j.units[0]._id) pm.collectionVariables.set('unitId', j.units[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects?search=&status=&projectType=&publicationStatus=&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "projectType",
+                  "value": ""
+                },
+                {
+                  "key": "publicationStatus",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Each project has unitCounts { total, available, reserved, sold, rented, published }."
+          }
+        },
+        {
+          "name": "Create project (draft)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.project) { pm.collectionVariables.set('projectId', j.project._id); pm.collectionVariables.set('projectSlug', j.project.slug); }",
+                  "if (j.projects && j.projects[0]) { pm.collectionVariables.set('projectId', j.projects[0]._id); pm.collectionVariables.set('projectSlug', j.projects[0].slug); }",
+                  "if (j.unit) { pm.collectionVariables.set('unitId', j.unit._id); if (j.unit.slug) pm.collectionVariables.set('unitSlug', j.unit.slug); }",
+                  "if (j.units && j.units[0] && j.units[0]._id) pm.collectionVariables.set('unitId', j.units[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectName\": \"Niaz Heights\",\n  \"projectType\": \"commercial_plaza\",\n  \"status\": \"under_construction\",\n  \"description\": \"A commercial plaza with shops on the ground floor and apartments above.\",\n  \"location\": {\n    \"city\": \"Taxila\",\n    \"society\": \"HMC Road\"\n  },\n  \"developerDetails\": {\n    \"name\": \"Niaz Builders\",\n    \"phone\": \"03001234567\",\n    \"website\": \"https://example.com\"\n  },\n  \"startingPrice\": 4500000,\n  \"installmentAvailable\": true,\n  \"installmentNote\": \"3-year plan, 25% down payment\",\n  \"numberOfFloors\": 8,\n  \"totalUnits\": 120,\n  \"expectedCompletionDate\": \"2027-12-31\",\n  \"amenities\": [\n    \"Parking\",\n    \"Lift\",\n    \"Security\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            },
+            "description": "City and society must be in the agency's location list. Always starts as a draft."
+          }
+        },
+        {
+          "name": "Get one project",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update project",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\",\n  \"actualCompletionDate\": \"2026-11-30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload photos (form-data: images)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/images",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "images"
+              ]
+            },
+            "description": "Choose up to 10 files per request, 20 in total. The first becomes the cover."
+          }
+        },
+        {
+          "name": "Publish",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "publication"
+              ]
+            },
+            "description": "Needs a photo, a description of 20+ characters, city and society (400 with details otherwise)."
+          }
+        },
+        {
+          "name": "Feature on homepage",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isFeatured\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "publication"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Archive (archives ALL its units)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"archived\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "publication"
+              ]
+            },
+            "description": "Response has archivedUnits. Moving back to draft does NOT republish units."
+          }
+        },
+        {
+          "name": "Delete (never-published only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "description": "409 if it was ever published or its units have leads/visits. Deletes its units and photos; response has deletedUnits."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 9 - Project units (staff)",
+      "description": "Units live in their own ProjectUnit collection, linked by projectId (one project → many units). Admin: everything. Agent: only units assigned to them; may change availabilityStatus and description only (403 for other fields).",
+      "item": [
+        {
+          "name": "Units of a project (saves unitId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.project) { pm.collectionVariables.set('projectId', j.project._id); pm.collectionVariables.set('projectSlug', j.project.slug); }",
+                  "if (j.projects && j.projects[0]) { pm.collectionVariables.set('projectId', j.projects[0]._id); pm.collectionVariables.set('projectSlug', j.projects[0].slug); }",
+                  "if (j.unit) { pm.collectionVariables.set('unitId', j.unit._id); if (j.unit.slug) pm.collectionVariables.set('unitSlug', j.unit.slug); }",
+                  "if (j.units && j.units[0] && j.units[0]._id) pm.collectionVariables.set('unitId', j.units[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/units?availabilityStatus=&unitType=&floor=&block=&purpose=&publicationStatus=&search=&sort=unit&page=1&limit=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "availabilityStatus",
+                  "value": ""
+                },
+                {
+                  "key": "unitType",
+                  "value": ""
+                },
+                {
+                  "key": "floor",
+                  "value": ""
+                },
+                {
+                  "key": "block",
+                  "value": ""
+                },
+                {
+                  "key": "purpose",
+                  "value": ""
+                },
+                {
+                  "key": "publicationStatus",
+                  "value": ""
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "unit"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            },
+            "description": "sort = unit | price_asc | price_desc | size_asc | size_desc | newest. 'unit' sorts G-2 before G-10. Response has availabilityCounts for the chips."
+          }
+        },
+        {
+          "name": "Add one unit (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.project) { pm.collectionVariables.set('projectId', j.project._id); pm.collectionVariables.set('projectSlug', j.project.slug); }",
+                  "if (j.projects && j.projects[0]) { pm.collectionVariables.set('projectId', j.projects[0]._id); pm.collectionVariables.set('projectSlug', j.projects[0].slug); }",
+                  "if (j.unit) { pm.collectionVariables.set('unitId', j.unit._id); if (j.unit.slug) pm.collectionVariables.set('unitSlug', j.unit.slug); }",
+                  "if (j.units && j.units[0] && j.units[0]._id) pm.collectionVariables.set('unitId', j.units[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitNumber\": \"G-01\",\n  \"unitType\": \"shop\",\n  \"purpose\": \"sale\",\n  \"floor\": 0,\n  \"area\": {\n    \"value\": 200,\n    \"unit\": \"sqft\"\n  },\n  \"price\": 5000000,\n  \"isNegotiable\": true,\n  \"assignedAgent\": \"{{agentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "units"
+              ]
+            },
+            "description": "Gets its own EP reference code and slug. Location comes from the project. 409 if the unit number exists or the project is archived."
+          }
+        },
+        {
+          "name": "Bulk add G-02 … G-20 (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prefix\": \"G-\",\n  \"from\": 2,\n  \"to\": 20,\n  \"digits\": 2,\n  \"unitType\": \"shop\",\n  \"purpose\": \"sale\",\n  \"floor\": 0,\n  \"area\": {\n    \"value\": 200,\n    \"unit\": \"sqft\"\n  },\n  \"price\": 5000000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectId}}/units/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "units",
+                "bulk"
+              ]
+            },
+            "description": "One insertMany. At most 200. If any number already exists → 409 and nothing is created."
+          }
+        },
+        {
+          "name": "My units (Agent) / all units (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.project) { pm.collectionVariables.set('projectId', j.project._id); pm.collectionVariables.set('projectSlug', j.project.slug); }",
+                  "if (j.projects && j.projects[0]) { pm.collectionVariables.set('projectId', j.projects[0]._id); pm.collectionVariables.set('projectSlug', j.projects[0].slug); }",
+                  "if (j.unit) { pm.collectionVariables.set('unitId', j.unit._id); if (j.unit.slug) pm.collectionVariables.set('unitSlug', j.unit.slug); }",
+                  "if (j.units && j.units[0] && j.units[0]._id) pm.collectionVariables.set('unitId', j.units[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/units?availabilityStatus=&search=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "availabilityStatus",
+                  "value": ""
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get one unit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/units/{{unitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units",
+                "{{unitId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update unit (Admin: any field)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 5200000,\n  \"features\": [\n    \"Corner\",\n    \"Front facing\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/units/{{unitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units",
+                "{{unitId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update unit (Agent: availability + description)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availabilityStatus\": \"reserved\",\n  \"description\": \"Token money received.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/units/{{unitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units",
+                "{{unitId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Publish unit (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/units/{{unitId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units",
+                "{{unitId}}",
+                "publication"
+              ]
+            },
+            "description": "409 unless its project is published. Needs a price (or price on request) and a size."
+          }
+        },
+        {
+          "name": "Assign agent (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedAgent\": \"{{agentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/units/{{unitId}}/assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units",
+                "{{unitId}}",
+                "assign"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload unit photos (Admin, form-data: images)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/units/{{unitId}}/images",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units",
+                "{{unitId}}",
+                "images"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete unit (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/units/{{unitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "units",
+                "{{unitId}}"
+              ]
+            },
+            "description": "Only a unit that was never published and has no leads or visits."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 9 - Public projects (website)",
+      "description": "No login. Only published projects, and published units inside published projects. Developer phone, assigned agent details beyond name/phone, createdBy etc. are never returned.",
+      "item": [
+        {
+          "name": "Published projects",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.project) { pm.collectionVariables.set('projectId', j.project._id); pm.collectionVariables.set('projectSlug', j.project.slug); }",
+                  "if (j.projects && j.projects[0]) { pm.collectionVariables.set('projectId', j.projects[0]._id); pm.collectionVariables.set('projectSlug', j.projects[0].slug); }",
+                  "if (j.unit) { pm.collectionVariables.set('unitId', j.unit._id); if (j.unit.slug) pm.collectionVariables.set('unitSlug', j.unit.slug); }",
+                  "if (j.units && j.units[0] && j.units[0]._id) pm.collectionVariables.set('unitId', j.units[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/projects?city=&status=&projectType=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "projects"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "projectType",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Cards with units { total, available, fromPrice } counting published units only."
+          }
+        },
+        {
+          "name": "One project by slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/projects/{{projectSlug}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "projects",
+                "{{projectSlug}}"
+              ]
+            },
+            "description": "Includes unitTypes (aggregation) for the filter."
+          }
+        },
+        {
+          "name": "Units of a project (filters)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.project) { pm.collectionVariables.set('projectId', j.project._id); pm.collectionVariables.set('projectSlug', j.project.slug); }",
+                  "if (j.projects && j.projects[0]) { pm.collectionVariables.set('projectId', j.projects[0]._id); pm.collectionVariables.set('projectSlug', j.projects[0].slug); }",
+                  "if (j.unit) { pm.collectionVariables.set('unitId', j.unit._id); if (j.unit.slug) pm.collectionVariables.set('unitSlug', j.unit.slug); }",
+                  "if (j.units && j.units[0] && j.units[0]._id) pm.collectionVariables.set('unitId', j.units[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/projects/{{projectSlug}}/units?unitType=&floor=&block=&purpose=&availabilityStatus=&minPrice=&maxPrice=&sort=unit&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "projects",
+                "{{projectSlug}}",
+                "units"
+              ],
+              "query": [
+                {
+                  "key": "unitType",
+                  "value": ""
+                },
+                {
+                  "key": "floor",
+                  "value": ""
+                },
+                {
+                  "key": "block",
+                  "value": ""
+                },
+                {
+                  "key": "purpose",
+                  "value": ""
+                },
+                {
+                  "key": "availabilityStatus",
+                  "value": ""
+                },
+                {
+                  "key": "minPrice",
+                  "value": ""
+                },
+                {
+                  "key": "maxPrice",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "unit"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One unit by slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/units/{{unitSlug}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "units",
+                "{{unitSlug}}"
+              ]
+            },
+            "description": "404 if the unit or its project is not published."
+          }
+        },
+        {
+          "name": "Inquiry about a unit (EP code)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Kamran Ali\",\n  \"phone\": \"03001234567\",\n  \"consentGiven\": true,\n  \"referenceCode\": \"EP-1003\",\n  \"message\": \"Is this shop still available?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/public/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "inquiries"
+              ]
+            },
+            "description": "Saved as a lead with inquiryType project_unit; assigned to the unit's agent."
+          }
+        },
+        {
+          "name": "Inquiry about a project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Kamran Ali\",\n  \"phone\": \"03001234567\",\n  \"consentGiven\": true,\n  \"projectSlug\": \"{{projectSlug}}\",\n  \"message\": \"Please send the payment plan.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/public/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "inquiries"
+              ]
+            },
+            "description": "inquiryType project. Send referenceCode OR projectSlug, not both."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 10 - Construction inquiries",
+      "description": "Website \"Build my house\" form → a normal Lead with inquiryType construction_service and nested constructionDetails. Staff use the Module 6 lead endpoints (assign, status, notes). The public form refuses status, assignedAgent, agencyId, source, notes and images in JSON (400). Honeypot field 'website' must stay empty.",
+      "item": [
+        {
+          "name": "Public: construction inquiry (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Kamran Ali\",\n  \"phone\": \"0300 1234567\",\n  \"email\": \"kamran@example.com\",\n  \"consentGiven\": true,\n  \"website\": \"\",\n  \"constructionDetails\": {\n    \"requestedService\": \"complete_house\",\n    \"siteLocation\": {\n      \"city\": \"Taxila\",\n      \"society\": \"HMC Road\",\n      \"block\": \"C\",\n      \"address\": \"Street 4\"\n    },\n    \"plotSize\": {\n      \"value\": 10,\n      \"unit\": \"marla\"\n    },\n    \"estimatedBudget\": 15000000,\n    \"desiredStartDate\": \"2027-03-01\",\n    \"description\": \"Double storey house with basement.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/public/construction-inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "construction-inquiries"
+              ]
+            },
+            "description": "No login. Rate-limited. Services: complete_house, grey_structure, finishing, architectural_design, interior_design, renovation, commercial_building, other."
+          }
+        },
+        {
+          "name": "Public: construction inquiry with photos (form-data)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "data",
+                  "value": "{\"customerName\":\"Kamran Ali\",\"phone\":\"0300 1234567\",\"email\":\"kamran@example.com\",\"consentGiven\":true,\"website\":\"\",\"constructionDetails\":{\"requestedService\":\"complete_house\",\"siteLocation\":{\"city\":\"Taxila\",\"society\":\"HMC Road\",\"block\":\"C\",\"address\":\"Street 4\"},\"plotSize\":{\"value\":10,\"unit\":\"marla\"},\"estimatedBudget\":15000000,\"desiredStartDate\":\"2027-03-01\",\"description\":\"Double storey house with basement.\"}}",
+                  "type": "text"
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/public/construction-inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "construction-inquiries"
+              ]
+            },
+            "description": "Field 'data' = the JSON above as text; up to 5 'images' (JPG/PNG/WebP, 5 MB each)."
+          }
+        },
+        {
+          "name": "SECURITY: public form tries to set status (expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Kamran Ali\",\n  \"phone\": \"0300 1234567\",\n  \"email\": \"kamran@example.com\",\n  \"consentGiven\": true,\n  \"website\": \"\",\n  \"constructionDetails\": {\n    \"requestedService\": \"complete_house\",\n    \"siteLocation\": {\n      \"city\": \"Taxila\",\n      \"society\": \"HMC Road\",\n      \"block\": \"C\",\n      \"address\": \"Street 4\"\n    },\n    \"plotSize\": {\n      \"value\": 10,\n      \"unit\": \"marla\"\n    },\n    \"estimatedBudget\": 15000000,\n    \"desiredStartDate\": \"2027-03-01\",\n    \"description\": \"Double storey house with basement.\"\n  },\n  \"status\": \"converted\",\n  \"assignedAgent\": \"{{agentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/public/construction-inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "construction-inquiries"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Staff: construction inquiries (saves leadId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.item && j.item._id) pm.collectionVariables.set('portfolioId', j.item._id);",
+                  "if (j.item && j.item.slug) pm.collectionVariables.set('portfolioSlug', j.item.slug);",
+                  "if (j.items && j.items[0]) { if (j.items[0]._id) pm.collectionVariables.set('portfolioId', j.items[0]._id); pm.collectionVariables.set('portfolioSlug', j.items[0].slug); }",
+                  "if (j.images && j.images[0]) pm.collectionVariables.set('portfolioImageId', j.images[0]._id);",
+                  "if (j.leads && j.leads[0]) pm.collectionVariables.set('leadId', j.leads[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads?inquiryType=construction_service&requestedService=&status=&assignedAgent=&from=&to=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads"
+              ],
+              "query": [
+                {
+                  "key": "inquiryType",
+                  "value": "construction_service"
+                },
+                {
+                  "key": "requestedService",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                },
+                {
+                  "key": "assignedAgent",
+                  "value": ""
+                },
+                {
+                  "key": "from",
+                  "value": ""
+                },
+                {
+                  "key": "to",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "requestedService alone also limits to construction inquiries. Agents see only their own."
+          }
+        },
+        {
+          "name": "Staff: one inquiry (with constructionDetails + photos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Admin: assign agent",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedAgent\": \"{{agentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "assign"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"contacted\",\n  \"note\": \"Will visit the plot on Saturday\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Quote sent on WhatsApp\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/leads/{{leadId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "leads",
+                "{{leadId}}",
+                "notes"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 10 - Portfolio (Admin)",
+      "description": "Completed construction work (showcase only). Admin only: an Agent gets 403. builtBy defaults to the agency's name.",
+      "item": [
+        {
+          "name": "List (saves portfolioId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.item && j.item._id) pm.collectionVariables.set('portfolioId', j.item._id);",
+                  "if (j.item && j.item.slug) pm.collectionVariables.set('portfolioSlug', j.item.slug);",
+                  "if (j.items && j.items[0]) { if (j.items[0]._id) pm.collectionVariables.set('portfolioId', j.items[0]._id); pm.collectionVariables.set('portfolioSlug', j.items[0].slug); }",
+                  "if (j.images && j.images[0]) pm.collectionVariables.set('portfolioImageId', j.images[0]._id);",
+                  "if (j.leads && j.leads[0]) pm.collectionVariables.set('leadId', j.leads[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/portfolio?search=&serviceType=&publicationStatus=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "serviceType",
+                  "value": ""
+                },
+                {
+                  "key": "publicationStatus",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create (draft)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.item && j.item._id) pm.collectionVariables.set('portfolioId', j.item._id);",
+                  "if (j.item && j.item.slug) pm.collectionVariables.set('portfolioSlug', j.item.slug);",
+                  "if (j.items && j.items[0]) { if (j.items[0]._id) pm.collectionVariables.set('portfolioId', j.items[0]._id); pm.collectionVariables.set('portfolioSlug', j.items[0].slug); }",
+                  "if (j.images && j.images[0]) pm.collectionVariables.set('portfolioImageId', j.images[0]._id);",
+                  "if (j.leads && j.leads[0]) pm.collectionVariables.set('leadId', j.leads[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"10 Marla House, DHA Phase 2\",\n  \"serviceType\": \"complete_house\",\n  \"builtBy\": \"\",\n  \"location\": {\n    \"city\": \"Islamabad\",\n    \"society\": \"DHA Phase 2\",\n    \"block\": \"B\"\n  },\n  \"completionYear\": 2025,\n  \"plotSize\": {\n    \"value\": 10,\n    \"unit\": \"marla\"\n  },\n  \"description\": \"Complete construction of a double storey house.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/portfolio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get one",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update (partner builder)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"builtBy\": \"Partner Builders Pvt Ltd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}"
+              ]
+            },
+            "description": "Send builtBy: \"\" to go back to the agency's name."
+          }
+        },
+        {
+          "name": "Upload photos (form-data: images) — saves portfolioImageId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.item && j.item._id) pm.collectionVariables.set('portfolioId', j.item._id);",
+                  "if (j.item && j.item.slug) pm.collectionVariables.set('portfolioSlug', j.item.slug);",
+                  "if (j.items && j.items[0]) { if (j.items[0]._id) pm.collectionVariables.set('portfolioId', j.items[0]._id); pm.collectionVariables.set('portfolioSlug', j.items[0].slug); }",
+                  "if (j.images && j.images[0]) pm.collectionVariables.set('portfolioImageId', j.images[0]._id);",
+                  "if (j.leads && j.leads[0]) pm.collectionVariables.set('leadId', j.leads[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}/images",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}",
+                "images"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Label a photo before / after",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"before\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}/images/{{portfolioImageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}",
+                "images",
+                "{{portfolioImageId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Set cover photo",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}/images/{{portfolioImageId}}/cover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}",
+                "images",
+                "{{portfolioImageId}}",
+                "cover"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Publish + feature",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"published\",\n  \"isFeatured\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}",
+                "publication"
+              ]
+            },
+            "description": "Needs a photo and a description of 20+ characters (409 with reasons)."
+          }
+        },
+        {
+          "name": "Archive",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"archived\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}/publication",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}",
+                "publication"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete (never-published only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/portfolio/{{portfolioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "portfolio",
+                "{{portfolioId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 10 - Public portfolio (website)",
+      "description": "No login. Published items only; no ids, Cloudinary ids or staff fields.",
+      "item": [
+        {
+          "name": "Published portfolio (saves portfolioSlug)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.item && j.item._id) pm.collectionVariables.set('portfolioId', j.item._id);",
+                  "if (j.item && j.item.slug) pm.collectionVariables.set('portfolioSlug', j.item.slug);",
+                  "if (j.items && j.items[0]) { if (j.items[0]._id) pm.collectionVariables.set('portfolioId', j.items[0]._id); pm.collectionVariables.set('portfolioSlug', j.items[0].slug); }",
+                  "if (j.images && j.images[0]) pm.collectionVariables.set('portfolioImageId', j.images[0]._id);",
+                  "if (j.leads && j.leads[0]) pm.collectionVariables.set('leadId', j.leads[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/portfolio?serviceType=&featured=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "portfolio"
+              ],
+              "query": [
+                {
+                  "key": "serviceType",
+                  "value": ""
+                },
+                {
+                  "key": "featured",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "One item by slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/portfolio/{{portfolioSlug}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "portfolio",
+                "{{portfolioSlug}}"
+              ]
+            },
+            "description": "Photos with before/after labels, builtBy, and inquiry.requestedService for the 'Want to build yours?' form."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 8 - Dashboards, reports, activity",
+      "description": "All numbers come from MongoDB aggregations. Admin: /dashboard/admin, /reports, /activity. Agent: /dashboard/agent only (filtered by the agent in the login cookie; other roles get 403).",
+      "item": [
+        {
+          "name": "Admin dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard",
+                "admin"
+              ]
+            },
+            "description": "KPIs, leads by status, inquiries per month (last 6 Karachi months, current = so far), latest leads, today's visits, recent activity."
+          }
+        },
+        {
+          "name": "Agent dashboard (log in as an Agent)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/agent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard",
+                "agent"
+              ]
+            },
+            "description": "Only records assigned to this agent: properties, open leads, upcoming visits (7 days), completed visits this month, converted this month."
+          }
+        },
+        {
+          "name": "Reports (date range)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports?from=2026-07-01&to=2026-12-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-07-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31"
+                }
+              ]
+            },
+            "description": "Karachi calendar days, both inclusive. Empty = last 6 months. Leads + appointments follow the range; properties/projects/units are today's stock. Max 3 years; from must be ≤ to."
+          }
+        },
+        {
+          "name": "Activity log (filters)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/activity?entityType=&action=&actor=&from=&to=&search=&page=1&limit=30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "activity"
+              ],
+              "query": [
+                {
+                  "key": "entityType",
+                  "value": ""
+                },
+                {
+                  "key": "action",
+                  "value": ""
+                },
+                {
+                  "key": "actor",
+                  "value": ""
+                },
+                {
+                  "key": "from",
+                  "value": ""
+                },
+                {
+                  "key": "to",
+                  "value": ""
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SECURITY: reports with impossible date (expect 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports?from=2026-02-30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-02-30"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 8 - Agency settings (Admin)",
+      "description": "One settings document per agency. PATCH sends only changed fields; \"\" clears an optional field. Phones are stored normalized (923001234567). Only https:// social links. The reference prefix is stored on the Agency.",
+      "item": [
+        {
+          "name": "Get settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update contact + WhatsApp",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"0300 1234567\",\n  \"whatsappNumber\": \"0301 7654321\",\n  \"email\": \"info@example.com\",\n  \"city\": \"Taxila\",\n  \"socialLinks\": {\n    \"facebook\": \"https://facebook.com/youragency\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update profile + prefix",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agencyName\": \"EstatePro\",\n  \"constructionBrandName\": \"Niaz Builders\",\n  \"description\": \"Trusted property dealers in Taxila.\",\n  \"referenceCodePrefix\": \"EP\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update SEO + theme",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seoTitle\": \"Property dealers in Taxila\",\n  \"seoDescription\": \"Houses, plots and shops for sale and rent.\",\n  \"theme\": {\n    \"primaryColor\": \"#0E3B2E\",\n    \"accentColor\": \"#C9A45C\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "SECURITY: javascript: link (expect 400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socialLinks\": {\n    \"facebook\": \"javascript:alert(1)\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload logo (form-data: logo)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "logo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/settings/logo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings",
+                "logo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove logo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/settings/logo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings",
+                "logo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Brand for any staff (name, logo, phone, WhatsApp)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/settings/brand",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings",
+                "brand"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 8 - Testimonials (Admin)",
+      "description": "Admin only. Only published testimonials appear on the website, ordered by displayOrder.",
+      "item": [
+        {
+          "name": "List (saves testimonialId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.testimonial && j.testimonial._id) pm.collectionVariables.set('testimonialId', j.testimonial._id);",
+                  "if (j.testimonials && j.testimonials[0] && j.testimonials[0]._id) pm.collectionVariables.set('testimonialId', j.testimonials[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/testimonials?publicationStatus=&search=&page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "testimonials"
+              ],
+              "query": [
+                {
+                  "key": "publicationStatus",
+                  "value": ""
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.testimonial && j.testimonial._id) pm.collectionVariables.set('testimonialId', j.testimonial._id);",
+                  "if (j.testimonials && j.testimonials[0] && j.testimonials[0]._id) pm.collectionVariables.set('testimonialId', j.testimonials[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Ayesha Khan\",\n  \"locationNote\": \"Bought a flat in Bahria Town\",\n  \"text\": \"Very honest team, they found our flat in two weeks.\",\n  \"rating\": 5,\n  \"displayOrder\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/testimonials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "testimonials"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get one",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/testimonials/{{testimonialId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "testimonials",
+                "{{testimonialId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Publish",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publicationStatus\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/testimonials/{{testimonialId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "testimonials",
+                "{{testimonialId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Photo (form-data: photo)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/testimonials/{{testimonialId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "testimonials",
+                "{{testimonialId}}",
+                "photo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove photo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/testimonials/{{testimonialId}}/photo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "testimonials",
+                "{{testimonialId}}",
+                "photo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/testimonials/{{testimonialId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "testimonials",
+                "{{testimonialId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Module 8 - Public settings & testimonials (website)",
+      "description": "No login. Safe allowlisted fields only: no ids, Cloudinary publicIds, updatedBy or location list.",
+      "item": [
+        {
+          "name": "Public settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "settings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Published testimonials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/testimonials?limit=12",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "testimonials"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "12"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

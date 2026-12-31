@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EstatePro — Admin dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#0E3B2E;text-decoration:none}a:hover{text-decoration:underline}
+.h{font-family:Archivo,sans-serif;letter-spacing:-0.01em;color:#14201C}
+.num{font-variant-numeric:tabular-nums}
+.nav{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:6px;color:#C8D6CF;font-size:14px;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid #E2DED5;border-radius:10px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid #EFECE5;white-space:nowrap}
+.chip{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:600}
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#14201C;font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F3F2EE">
+
+<aside style="flex:1 1 240px;max-width:260px;background:#0B2F25;padding:20px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 10px 20px">
+<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#14503E"></rect><path d="M9 16.5 17 10l8 6.5V25h-5.5v-5h-5v5H9z" fill="none" stroke="#C9A45C" stroke-width="2" stroke-linejoin="round"></path></svg>
+<span class="h" style="font-size:19px;font-weight:700;color:#FFFFFF">EstatePro</span>
+</div>
+<a href="#" class="nav" style="background:#14503E;color:#FFFFFF;font-weight:600">Dashboard</a>
+<p style="margin:14px 12px 4px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#7FA294">Listings</p>
+<a href="#" class="nav">Properties</a>
+<a href="#" class="nav">Plots</a>
+<a href="#" class="nav">Projects &amp; units</a>
+<p style="margin:14px 12px 4px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#7FA294">Customers</p>
+<a href="#" class="nav" style="justify-content:space-between">Leads<span style="background:#C9A45C;color:#14201C;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px">23</span></a>
+<a href="#" class="nav">Construction inquiries</a>
+<a href="#" class="nav">Appointments</a>
+<p style="margin:14px 12px 4px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#7FA294">Agency</p>
+<a href="#" class="nav">Agents</a>
+<a href="#" class="nav">Reports</a>
+<a href="#" class="nav">Testimonials</a>
+<a href="#" class="nav">Settings</a>
+<a href="#" class="nav">Activity log</a>
+<div style="margin-top:auto;padding:16px 10px 0;border-top:1px solid #24493D;display:flex;align-items:center;gap:10px">
+<span style="width:34px;height:34px;border-radius:50%;background:#C9A45C;color:#14201C;display:flex;align-items:center;justify-content:center;font-weight:700">A</span>
+<div style="flex:1"><p style="margin:0;color:#FFFFFF;font-weight:600">[Admin name]</p><p style="margin:0;color:#9DB8AC;font-size:12px">Admin</p></div>
+<a href="Main.dc.html" style="color:#C8D6CF;font-size:12px">Log out</a>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding:24px 32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div><h1 class="h" style="margin:0;font-size:26px;font-weight:700">Dashboard</h1><p style="margin:2px 0 0;color:#5C635F">Thursday, 10 December 2026 · Asia/Karachi</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<label style="display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:1px solid #D6D1C6;border-radius:6px;background:#FFFFFF;color:#5C635F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input placeholder="Search ref, customer, phone" style="border:0;outline:0;font:inherit;width:200px;color:#14201C"></label>
+<a href="#" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:6px;border:1px solid #C9C3B6;background:#FFFFFF;color:#14201C;font-weight:600;text-decoration:none">Record lead</a>
+<a href="#" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:6px;background:#0E3B2E;color:#FFFFFF;font-weight:600;text-decoration:none">+ Add property</a>
+</div>
+</div>
+
+<div class="num" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">Properties</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">128</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">94 available · 21 sold · 13 rented</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">Project units</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">37</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">available in 4 projects</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">New leads</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">23</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">8 not yet assigned</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">Pending visits</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">9</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">3 today</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">Construction inquiries</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">5</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">this month</p></div>
+<div class="card" style="padding:16px 18px"><p style="margin:0;color:#5C635F;font-size:13px">Active agents</p><p class="h" style="margin:4px 0 0;font-size:28px;font-weight:700">6</p><p style="margin:2px 0 0;font-size:12px;color:#5C635F">1 deactivated</p></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px">
+<section class="card" style="padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">Inquiries per month</h2><span style="font-size:12px;color:#5C635F">Last 6 months</span></div>
+<div class="num" role="img" aria-label="Inquiries per month: July 31, August 38, September 35, October 47, November 52, December 23 so far" style="display:flex;align-items:flex-end;gap:18px;height:190px;margin-top:20px;padding-bottom:4px;border-bottom:1px solid #E2DED5">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#4A524E"><span>31</span><div style="width:100%;max-width:44px;height:107px;background:#9FB9AD;border-radius:3px 3px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#4A524E"><span>38</span><div style="width:100%;max-width:44px;height:131px;background:#9FB9AD;border-radius:3px 3px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#4A524E"><span>35</span><div style="width:100%;max-width:44px;height:121px;background:#9FB9AD;border-radius:3px 3px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#4A524E"><span>47</span><div style="width:100%;max-width:44px;height:162px;background:#9FB9AD;border-radius:3px 3px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#14201C;font-weight:600"><span>52</span><div style="width:100%;max-width:44px;height:166px;background:#0E3B2E;border-radius:3px 3px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#4A524E"><span>23</span><div style="width:100%;max-width:44px;height:79px;background:repeating-linear-gradient(135deg,#9FB9AD 0 4px,#C9D8D1 4px 8px);border-radius:3px 3px 0 0"></div></div>
+</div>
+<div style="display:flex;gap:18px;margin-top:8px;font-size:12px;color:#5C635F;text-align:center"><span style="flex:1">Jul</span><span style="flex:1">Aug</span><span style="flex:1">Sep</span><span style="flex:1">Oct</span><span style="flex:1">Nov</span><span style="flex:1">Dec*</span></div>
+<p style="margin:10px 0 0;font-size:12px;color:#5C635F">* December so far</p>
+</section>
+
+<section class="card" style="padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">Leads by status</h2><span style="font-size:12px;color:#5C635F">All open leads</span></div>
+<div class="num" style="display:flex;flex-direction:column;gap:12px;margin-top:18px;font-size:13px">
+<div style="display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center"><span>New</span><div style="height:10px;background:#EFECE5;border-radius:999px"><div style="width:100%;height:100%;background:#0E3B2E;border-radius:999px"></div></div><span style="text-align:right;font-weight:600">23</span></div>
+<div style="display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center"><span>Contacted</span><div style="height:10px;background:#EFECE5;border-radius:999px"><div style="width:78%;height:100%;background:#0E3B2E;border-radius:999px"></div></div><span style="text-align:right;font-weight:600">18</span></div>
+<div style="display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center"><span>Interested</span><div style="height:10px;background:#EFECE5;border-radius:999px"><div style="width:52%;height:100%;background:#0E3B2E;border-radius:999px"></div></div><span style="text-align:right;font-weight:600">12</span></div>
+<div style="display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center"><span>Visit scheduled</span><div style="height:10px;background:#EFECE5;border-radius:999px"><div style="width:39%;height:100%;background:#0E3B2E;border-radius:999px"></div></div><span style="text-align:right;font-weight:600">9</span></div>
+<div style="display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center"><span>Converted</span><div style="height:10px;background:#EFECE5;border-radius:999px"><div style="width:30%;height:100%;background:#C9A45C;border-radius:999px"></div></div><span style="text-align:right;font-weight:600">7</span></div>
+<div style="display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center"><span>Not interested / lost</span><div style="height:10px;background:#EFECE5;border-radius:999px"><div style="width:26%;height:100%;background:#A9ABA5;border-radius:999px"></div></div><span style="text-align:right;font-weight:600">6</span></div>
+</div>
+</section>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px;align-items:start">
+<section class="card" style="overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">Latest leads</h2><a href="#" style="font-size:13px;font-weight:600">All leads →</a></div>
+<div style="overflow-x:auto">
+<table class="num" style="width:100%;border-collapse:collapse;font-size:13px">
+<thead style="background:#F7F6F2;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5C635F"><tr><th>Customer</th><th>Inquiry</th><th>Source</th><th>Agent</th><th>Status</th><th>Received</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:600">Bilal Ahmed<br><span style="font-weight:400;color:#5C635F">0301 •••• 412</span></td><td>EP-1042 · House</td><td>Website</td><td style="color:#8A5F22;font-weight:600">Unassigned</td><td><span class="chip" style="background:#E3EFE8;color:#0E5A36">New</span></td><td>10:42 am</td></tr>
+<tr><td style="font-weight:600">Saima Khan<br><span style="font-weight:400;color:#5C635F">0333 •••• 908</span></td><td>Plaza · Shop G-14</td><td>Phone</td><td>Sana Malik</td><td><span class="chip" style="background:#E6ECF5;color:#25476F">Contacted</span></td><td>9:15 am</td></tr>
+<tr><td style="font-weight:600">Hassan Raza<br><span style="font-weight:400;color:#5C635F">0345 •••• 221</span></td><td>Grey structure</td><td>Website</td><td>Usman Khan</td><td><span class="chip" style="background:#F1EADC;color:#6E4C1A">Interested</span></td><td>Yesterday</td></tr>
+<tr><td style="font-weight:600">Zainab Malik<br><span style="font-weight:400;color:#5C635F">0300 •••• 765</span></td><td>EP-1050 · Plot</td><td>WhatsApp</td><td>Usman Khan</td><td><span class="chip" style="background:#EDE7F3;color:#55407A">Visit scheduled</span></td><td>Yesterday</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card" style="padding:16px 20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:17px;font-weight:600">Today's visits</h2><a href="#" style="font-size:13px;font-weight:600">Calendar →</a></div>
+<ol style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column">
+<li style="display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EFECE5"><span class="num h" style="font-size:15px;font-weight:600">11:00</span><div><p style="margin:0;font-weight:600">Zainab Malik</p><p style="margin:0;font-size:12px;color:#5C635F">EP-1050 · Faisal Hills · Usman Khan</p></div><span class="chip" style="background:#E3EFE8;color:#0E5A36">Confirmed</span></li>
+<li style="display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EFECE5"><span class="num h" style="font-size:15px;font-weight:600">3:00</span><div><p style="margin:0;font-weight:600">Bilal Ahmed</p><p style="margin:0;font-size:12px;color:#5C635F">EP-1042 · Taxila Gardens · Ahmed Raza</p></div><span class="chip" style="background:#F1EADC;color:#6E4C1A">Pending</span></li>
+<li style="display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 0"><span class="num h" style="font-size:15px;font-weight:600">5:30</span><div><p style="margin:0;font-weight:600">Saima Khan</p><p style="margin:0;font-size:12px;color:#5C635F">Plaza · Shop G-14 · Sana Malik</p></div><span class="chip" style="background:#E3EFE8;color:#0E5A36">Confirmed</span></li>
+</ol>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
