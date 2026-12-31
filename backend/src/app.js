@@ -23,6 +23,13 @@ import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
 
+// In production (Render) the app sits behind one proxy server. Trusting that one hop makes
+// req.ip the visitor's real IP, so rate limits count each visitor separately instead of
+// treating every visitor as the proxy's single IP address.
+if (env.isProduction) {
+  app.set("trust proxy", 1);
+}
+
 // 1. Security headers (also removes the "X-Powered-By: Express" header)
 app.use(helmet());
 
