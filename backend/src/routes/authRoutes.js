@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { login, logout, getMe, updateMe, changePassword, uploadMyPhoto, removeMyPhoto } from "../controllers/authController.js";
+import { login, logout, getMe, updateMe, changeEmail, changePassword, uploadMyPhoto, removeMyPhoto } from "../controllers/authController.js";
 import { uploadAvatarImage } from "../middleware/upload.js";
 import validate from "../middleware/validate.js";
-import { requireAuth } from "../middleware/auth.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
 import { loginLimiter } from "../middleware/rateLimiter.js";
-import { loginSchema, updateMeSchema, changePasswordSchema } from "../validators/authValidators.js";
+import { loginSchema, updateMeSchema, changeEmailSchema, changePasswordSchema } from "../validators/authValidators.js";
 
 const router = Router();
 
@@ -18,6 +18,9 @@ router.post("/logout", logout);
 router.get("/me", requireAuth, getMe);
 router.patch("/me", requireAuth, validate(updateMeSchema), updateMe);
 router.patch("/me/password", requireAuth, validate(changePasswordSchema), changePassword);
+// Admin only: Agents' login emails stay controlled by the Admin (Users page).
+// loginLimiter: 5 wrong passwords per 15 minutes, so the password can't be guessed here either.
+router.patch("/me/email", requireAuth, requireRole("admin"), loginLimiter, validate(changeEmailSchema), changeEmail);
 router.post("/me/avatar", requireAuth, uploadAvatarImage, uploadMyPhoto);
 router.delete("/me/avatar", requireAuth, removeMyPhoto);
 

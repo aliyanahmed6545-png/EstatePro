@@ -5,7 +5,7 @@ import { z } from "zod";
 import useAuth from "../../hooks/useAuth.js";
 import * as authService from "../../services/authService.js";
 import { applyFieldErrors, getErrorMessage } from "../../services/api.js";
-import { nameField, phoneField, newPasswordField } from "../../utils/validation.js";
+import { nameField, phoneField, newPasswordField, emailField } from "../../utils/validation.js";
 import { formatPhone } from "../../utils/phone.js";
 import { roleLabel } from "../../utils/format.js";
 import PageHeader from "../../components/ui/PageHeader.jsx";
@@ -17,6 +17,11 @@ import MyAgentProfileForm from "../../components/agents/MyAgentProfileForm.jsx";
 import ProfilePhotoCard from "../../components/account/ProfilePhotoCard.jsx";
 
 const profileSchema = z.object({ name: nameField, phone: phoneField });
+
+const emailSchema = z.object({
+  newEmail: emailField,
+  currentPassword: z.string().min(1, "Enter your current password"),
+});
 
 const passwordSchema = z
   .object({
@@ -76,11 +81,79 @@ function ProfileForm() {
           error={errors.phone?.message}
           {...register("phone")}
         />
-        <TextField label="Email" value={user.email} disabled readOnly hint="Only an Admin can change your email." />
+        <TextField
+          label="Email"
+          value={user.email}
+          disabled
+          readOnly
+          hint={user.role === "admin" ? "Change it in “Change login email” below." : "Only an Admin can change your email."}
+        />
         <TextField label="Role" value={roleLabel(user.role)} disabled readOnly />
         <div>
           <Button type="submit" loading={isSubmitting} disabled={!isDirty}>
             Save profile
+          </Button>
+        </div>
+      </form>
+    </section>
+  );
+}
+
+// Admin only. The email is the login username, so the current password is required.
+function EmailForm() {
+  const { user, setUser } = useAuth();
+  const [message, setMessage] = useState({ tone: "success", text: "" });
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(emailSchema),
+    defaultValues: { newEmail: "", currentPassword: "" },
+  });
+
+  const onSubmit = async (values) => {
+    setMessage({ text: "" });
+    try {
+      const updated = await authService.changeEmail(values);
+      setUser(updated); // the profile card and sidebar show the new email at once
+      reset();
+      setMessage({ tone: "success", text: `Email changed. From now on, log in with ${updated.email}.` });
+    } catch (error) {
+      if (!applyFieldErrors(error, setError, ["newEmail", "currentPassword"])) {
+        setMessage({ tone: "error", text: getErrorMessage(error) });
+      }
+    }
+  };
+
+  return (
+    <section className="rounded-[10px] border border-line bg-white p-5 sm:p-6">
+      <h2 className="text-[17px] font-semibold">Change login email</h2>
+      <p className="mt-1 text-sm text-muted">
+        Current email: <span className="break-all font-medium text-ink">{user.email}</span>
+      </p>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4 flex flex-col gap-4">
+        <Alert tone={message.tone}>{message.text}</Alert>
+        <TextField
+          label="New email"
+          type="email"
+          autoComplete="email"
+          error={errors.newEmail?.message}
+          {...register("newEmail")}
+        />
+        <PasswordField
+          label="Current password"
+          autoComplete="current-password"
+          hint="Needed to confirm it's really you."
+          error={errors.currentPassword?.message}
+          {...register("currentPassword")}
+        />
+        <div>
+          <Button type="submit" loading={isSubmitting}>
+            Change email
           </Button>
         </div>
       </form>
@@ -157,10 +230,14 @@ export default function ProfilePage() {
   const { user } = useAuth();
   return (
     <>
-      <PageHeader title="My profile" subtitle="Your photo, contact details and password" />
+      <PageHeader
+        title="My profile"
+        subtitle={user.role === "admin" ? "Your photo, contact details, login email and password" : "Your photo, contact details and password"}
+      />
       <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
         <ProfilePhotoCard />
         <ProfileForm />
+        {user.role === "admin" && <EmailForm />}
         <PasswordForm />
         {/* Module 5: agents also manage their public profile here */}
         {user.role === "agent" && <MyAgentProfileForm />}

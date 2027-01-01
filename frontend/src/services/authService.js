@@ -34,6 +34,12 @@ export const removeMyPhoto = async () => {
   return data.user;
 };
 
+// Admin only: change my login email (the current password is checked by the server)
+export const changeEmail = async ({ newEmail, currentPassword }) => {
+  const { data } = await api.patch("/auth/me/email", { newEmail, currentPassword });
+  return data.user;
+};
+
 export const changePassword = async ({ currentPassword, newPassword }) => {
   await api.patch("/auth/me/password", { currentPassword, newPassword });
 };

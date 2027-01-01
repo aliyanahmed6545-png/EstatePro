@@ -44,13 +44,20 @@ export const loginSchema = z.object({
 });
 
 // PATCH /api/auth/me — users may change only their own name and phone here.
-// Email, role and status are Admin-controlled (PATCH /api/users/:id).
+// Role and status are Admin-controlled (PATCH /api/users/:id). An Admin changes their own
+// email through PATCH /api/auth/me/email, which asks for the current password.
 export const updateMeSchema = z
   .object({
     name: nameField.optional(),
     phone: phoneField,
   })
   .refine((data) => Object.keys(data).length > 0, { message: "Nothing to update" });
+
+// PATCH /api/auth/me/email (Admin only) — the current password proves it's really the owner
+export const changeEmailSchema = z.object({
+  newEmail: emailField,
+  currentPassword: z.string({ error: "Current password is required" }).min(1, "Current password is required").max(128),
+});
 
 // PATCH /api/auth/me/password
 export const changePasswordSchema = z
